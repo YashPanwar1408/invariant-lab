@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: invariantlab_demo
+      POSTGRES_USER: invariantlab
+      POSTGRES_PASSWORD: local-demo-only
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U invariantlab -d invariantlab_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

@@ -1,0 +1,19 @@
+version: 1
+# Synthetic observations exercise the rule suite independently of service execution.
+cases:
+  - name: One unit sold
+    kind: valid
+    observations:
+      - { phase: after-run, metrics: { starting: 1, remaining: 0, confirmedUnits: 1, accountedUnits: 1 } }
+  - name: Oversold with zero displayed stock
+    kind: invalid
+    observations:
+      - { phase: after-run, metrics: { starting: 1, remaining: 0, confirmedUnits: 2, accountedUnits: 2 } }
+  - name: Stale remaining stock
+    kind: invalid
+    observations:
+      - { phase: after-run, metrics: { starting: 1, remaining: 1, confirmedUnits: 1, accountedUnits: 2 } }
+  - name: Negative stock offsets the extra unit
+    kind: invalid
+    observations:
+      - { phase: after-run, metrics: { starting: 1, remaining: -1, confirmedUnits: 2, accountedUnits: 1 } }

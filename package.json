@@ -1,0 +1,92 @@
+{
+  "name": "invariantlab-local",
+  "version": "0.3.0-alpha.1",
+  "type": "module",
+  "description": "Local business-invariant testing for inventory transactions and recorded observations",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "invariantlab": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test --test-concurrency=1 tests/engine.test.mjs tests/cli.test.mjs tests/studio.test.mjs tests/record.test.mjs tests/snapshot-record.test.mjs tests/milestone.test.mjs",
+    "demo:content": "npm run build && node examples/content-ingestion/run.mjs",
+    "workflow:content": "npm run demo:content && npm run studio",
+    "test:package": "node scripts/verify-package.mjs",
+    "test:browser": "npm run build && node scripts/verify-studio-browser.mjs",
+    "benchmark": "npm run build && node dist/cli.js benchmark",
+    "demo": "node dist/cli.js demo",
+    "quality": "node dist/cli.js quality",
+    "studio": "node dist/cli.js studio"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "ROADMAP.md",
+    "LICENSE",
+    "compose.yaml",
+    "docs/design.md",
+    "docs/application-evidence.md",
+    "docs/quality-reduction-benchmark-mcp.md",
+    "docs/architecture.md",
+    "docs/walkthrough.md",
+    "docs/screenshots",
+    "docs/release-qualification.md",
+    "docs/bench-rc.json",
+    "studio",
+    "sample-run",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "NOTICE",
+    ".agents"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "express": "5.3.0",
+    "pg": "8.23.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/express": "5.0.6",
+    "playwright-core": "1.65.2",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3"
+  },
+  "exports": {
+    "./examples/content-ingestion/provider": "./examples/content-ingestion/provider.mjs",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64": true,
+    "@embedded-postgres/darwin-x64": true,
+    "@embedded-postgres/linux-x64": true,
+    "@embedded-postgres/linux-arm": true,
+    "@embedded-postgres/linux-arm64": true,
+    "@embedded-postgres/linux-ia32": true,
+    "@embedded-postgres/linux-ppc64": true,
+    "@embedded-postgres/windows-x64": true
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/darwin-arm64": "18.4.0-beta.17",
+    "@embedded-postgres/darwin-x64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-arm": "18.4.0-beta.17",
+    "@embedded-postgres/linux-arm64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-ia32": "18.4.0-beta.17",
+    "@embedded-postgres/linux-ppc64": "18.4.0-beta.17",
+    "@embedded-postgres/linux-x64": "18.4.0-beta.17",
+    "@embedded-postgres/windows-x64": "18.4.0-beta.17"
+  }
+}

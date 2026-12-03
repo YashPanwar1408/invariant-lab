@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "inventory.nonnegative",
+      "description": "Remaining inventory is zero or greater",
+      "phase": "after-run",
+      "left": "remaining",
+      "op": "gte",
+      "right": 0
+    },
+    {
+      "id": "inventory.capacity",
+      "description": "Confirmed units fit within starting inventory",
+      "phase": "after-run",
+      "left": "confirmedUnits",
+      "op": "lte",
+      "right": "starting"
+    },
+    {
+      "id": "inventory.accounted",
+      "description": "The inventory report accounts for every starting unit",
+      "phase": "after-run",
+      "left": "accountedUnits",
+      "op": "eq",
+      "right": "starting"
+    }
+  ],
+  "observations": [
+    {
+      "phase": "before-run",
+      "metrics": {
+        "starting": 1,
+        "remaining": 1,
+        "confirmedUnits": 0,
+        "confirmedOrders": 0,
+        "accountedUnits": 1
+      }
+    },
+    {
+      "phase": "after-batch",
+      "metrics": {
+        "starting": 1,
+        "remaining": 0,
+        "confirmedUnits": 2,
+        "confirmedOrders": 2,
+        "accountedUnits": 2
+      }
+    },
+    {
+      "phase": "after-run",
+      "metrics": {
+        "starting": 1,
+        "remaining": 0,
+        "confirmedUnits": 2,
+        "confirmedOrders": 2,
+        "accountedUnits": 2
+      }
+    }
+  ]
+}

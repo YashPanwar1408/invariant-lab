@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "InvariantBench local reference v1",
+  "cases": [
+    {
+      "id": "inventory-stale-report",
+      "source": "inventory-live",
+      "expectation": "invalid",
+      "expected": "FAIL",
+      "scenario": "inventory",
+      "variant": "stale-report",
+      "replay": true
+    },
+    {
+      "id": "inventory-miscounted-sales",
+      "source": "inventory-live",
+      "expectation": "invalid",
+      "expected": "FAIL",
+      "scenario": "inventory",
+      "variant": "all-receipts",
+      "replay": true
+    },
+    {
+      "id": "inventory-corrected",
+      "source": "inventory-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "scenario": "inventory",
+      "variant": "reference",
+      "replay": true
+    },
+    {
+      "id": "rollback",
+      "source": "inventory-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "scenario": "recovery",
+      "variant": "reference",
+      "replay": true,
+      "receipt": "rolled-back"
+    },
+    {
+      "id": "lost-acknowledgment",
+      "source": "inventory-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "scenario": "recovery",
+      "variant": "reference",
+      "replay": true,
+      "receipt": "ack-lost"
+    },
+    {
+      "id": "content-retry-double-count",
+      "source": "content-live",
+      "expectation": "invalid",
+      "expected": "FAIL",
+      "variant": "incorrect"
+    },
+    {
+      "id": "content-corrected",
+      "source": "content-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "variant": "corrected"
+    },
+    {
+      "id": "missing-metric",
+      "source": "offline-assertion",
+      "expectation": "inconclusive",
+      "expected": "INCONCLUSIVE"
+    }
+  ]
+}

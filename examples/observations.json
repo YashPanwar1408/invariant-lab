@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "rules": [
+    {"id":"ledger.balanced","description":"Debits equal credits after import","phase":"after-run","left":"debits","op":"eq","right":"credits"}
+  ],
+  "observations": [{"phase":"after-run","metrics":{"debits":300,"credits":300}}]
+}

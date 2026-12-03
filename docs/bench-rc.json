@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "suite": "InvariantBench local reference v1",
+  "created": "2026-12-03T09:21:32.529Z",
+  "toolVersion": "0.3.0-alpha.1",
+  "node": "v24.21.0",
+  "postgres": "18.4",
+  "requestedRepetitions": 1,
+  "actualRepetitions": 1,
+  "targets": [
+    {
+      "id": "inventory-stale-report",
+      "source": "inventory-live",
+      "expectation": "invalid",
+      "expected": "FAIL",
+      "scenario": "inventory",
+      "variant": "stale-report",
+      "replay": true
+    },
+    {
+      "id": "inventory-miscounted-sales",
+      "source": "inventory-live",
+      "expectation": "invalid",
+      "expected": "FAIL",
+      "scenario": "inventory",
+      "variant": "all-receipts",
+      "replay": true
+    },
+    {
+      "id": "inventory-corrected",
+      "source": "inventory-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "scenario": "inventory",
+      "variant": "reference",
+      "replay": true
+    },
+    {
+      "id": "rollback",
+      "source": "inventory-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "scenario": "recovery",
+      "variant": "reference",
+      "replay": true,
+      "receipt": "rolled-back"
+    },
+    {
+      "id": "lost-acknowledgment",
+      "source": "inventory-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "scenario": "recovery",
+      "variant": "reference",
+      "replay": true,
+      "receipt": "ack-lost"
+    },
+    {
+      "id": "content-retry-double-count",
+      "source": "content-live",
+      "expectation": "invalid",
+      "expected": "FAIL",
+      "variant": "incorrect"
+    },
+    {
+      "id": "content-corrected",
+      "source": "content-live",
+      "expectation": "valid",
+      "expected": "PASS",
+      "variant": "corrected"
+    },
+    {
+      "id": "missing-metric",
+      "source": "offline-assertion",
+      "expectation": "inconclusive",
+      "expected": "INCONCLUSIVE"
+    }
+  ],
+  "totals": {
+    "executions": 8,
+    "validReferences": 4,
+    "invalidCases": 3,
+    "invalidCaught": 3,
+    "missedInvalid": 0,
+    "falseAlarms": 0,
+    "inconclusive": 1,
+    "replayEligible": 5,
+    "replayMatches": 5,
+    "targetMatches": 8
+  },
+  "cases": [
+    {
+      "id": "inventory-stale-report",
+      "repetition": 1,
+      "source": "inventory-live",
+      "expectation": "invalid",
+      "target": "FAIL",
+      "status": "FAIL",
+      "matchedTarget": true,
+      "replayMatch": true,
+      "receiptVerified": null,
+      "failedRules": [
+        "inventory.accounted"
+      ],
+      "observationCount": 3
+    },
+    {
+      "id": "inventory-miscounted-sales",
+      "repetition": 1,
+      "source": "inventory-live",
+      "expectation": "invalid",
+      "target": "FAIL",
+      "status": "FAIL",
+      "matchedTarget": true,
+      "replayMatch": true,
+      "receiptVerified": null,
+      "failedRules": [
+        "inventory.capacity",
+        "inventory.accounted"
+      ],
+      "observationCount": 3
+    },
+    {
+      "id": "inventory-corrected",
+      "repetition": 1,
+      "source": "inventory-live",
+      "expectation": "valid",
+      "target": "PASS",
+      "status": "PASS",
+      "matchedTarget": true,
+      "replayMatch": true,
+      "receiptVerified": null,
+      "failedRules": [],
+      "observationCount": 3
+    },
+    {
+      "id": "rollback",
+      "repetition": 1,
+      "source": "inventory-live",
+      "expectation": "valid",
+      "target": "PASS",
+      "status": "PASS",
+      "matchedTarget": true,
+      "replayMatch": true,
+      "receiptVerified": true,
+      "failedRules": [],
+      "observationCount": 5
+    },
+    {
+      "id": "lost-acknowledgment",
+      "repetition": 1,
+      "source": "inventory-live",
+      "expectation": "valid",
+      "target": "PASS",
+      "status": "PASS",
+      "matchedTarget": true,
+      "replayMatch": true,
+      "receiptVerified": true,
+      "failedRules": [],
+      "observationCount": 5
+    },
+    {
+      "id": "content-retry-double-count",
+      "repetition": 1,
+      "source": "content-live",
+      "expectation": "invalid",
+      "target": "FAIL",
+      "status": "FAIL",
+      "matchedTarget": true,
+      "replayMatch": null,
+      "receiptVerified": null,
+      "failedRules": [
+        "content.completed-once"
+      ],
+      "observationCount": 2
+    },
+    {
+      "id": "content-corrected",
+      "repetition": 1,
+      "source": "content-live",
+      "expectation": "valid",
+      "target": "PASS",
+      "status": "PASS",
+      "matchedTarget": true,
+      "replayMatch": null,
+      "receiptVerified": null,
+      "failedRules": [],
+      "observationCount": 2
+    },
+    {
+      "id": "missing-metric",
+      "repetition": 1,
+      "source": "offline-assertion",
+      "expectation": "inconclusive",
+      "target": "INCONCLUSIVE",
+      "status": "INCONCLUSIVE",
+      "matchedTarget": true,
+      "replayMatch": null,
+      "receiptVerified": null,
+      "failedRules": [],
+      "observationCount": 1
+    }
+  ]
+}

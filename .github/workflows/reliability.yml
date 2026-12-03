@@ -1,0 +1,65 @@
+name: InvariantLab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:package
+      - run: npm run demo:content
+      - run: npm run benchmark
+      - run: npm run quality
+      - run: npm run demo
+      # Keep evidence available if the reference run detects a regression.
+      - name: Capture inventory outcomes
+        id: capture
+        run: node dist/cli.js test examples/inventory.yaml --out ci-runs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.capture.outcome != 'skipped'
+        with:
+          name: inventory-run-${{ matrix.os }}-${{ matrix.node }}
+          path: ci-runs/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-${{ matrix.os }}-${{ matrix.node }}
+          include-hidden-files: true
+          path: |
+            .invariantlab/runs/*/run.json
+            .invariantlab/runs/*/results.json
+            .invariantlab/benchmarks/*/summary.txt
+          if-no-files-found: ignore
+          retention-days: 7
+  rule:
+    needs: test
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        rule: [inventory.nonnegative, inventory.capacity, inventory.accounted]
+    name: Rule / ${{ matrix.rule }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: inventory-run-ubuntu-latest-24, path: ci-runs }
+      - run: node dist/cli.js assess ci-runs/*/observations.json --rule "${{ matrix.rule }}"

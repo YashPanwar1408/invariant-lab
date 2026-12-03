@@ -1,0 +1,27 @@
+version: 1
+name: Last unit at checkout
+initialStock: 1
+# In each group, all requests reach the HTTP checkpoint before any proceed.
+# Requests with the same key represent deliveries of one logical purchase.
+batches:
+  - - { key: order-a, units: 1 }
+    - { key: order-b, units: 1 }
+rules:
+  - id: inventory.nonnegative
+    description: Remaining inventory is zero or greater
+    phase: after-run
+    left: remaining
+    op: gte
+    right: 0
+  - id: inventory.capacity
+    description: Confirmed units fit within starting inventory
+    phase: after-run
+    left: confirmedUnits
+    op: lte
+    right: starting
+  - id: inventory.accounted
+    description: The inventory report accounts for every starting unit
+    phase: after-run
+    left: accountedUnits
+    op: eq
+    right: starting

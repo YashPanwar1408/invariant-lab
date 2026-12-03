@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "builder": "inventory-fixture/1",
+  "id": "df3e590a-5ac6-4137-aec4-a67af6d97fcb",
+  "created": "2026-12-01T17:42:12.028Z",
+  "postgres": "18.4",
+  "node": "v24.22.3",
+  "variant": "reference",
+  "scenario": {
+    "version": 1,
+    "name": "Last unit at checkout",
+    "initialStock": 1,
+    "batches": [
+      [
+        {
+          "key": "order-a",
+          "units": 1
+        },
+        {
+          "key": "order-b",
+          "units": 1
+        }
+      ]
+    ],
+    "rules": [
+      {
+        "id": "inventory.nonnegative",
+        "description": "Remaining inventory is zero or greater",
+        "phase": "after-run",
+        "left": "remaining",
+        "op": "gte",
+        "right": 0
+      },
+      {
+        "id": "inventory.capacity",
+        "description": "Confirmed units fit within starting inventory",
+        "phase": "after-run",
+        "left": "confirmedUnits",
+        "op": "lte",
+        "right": "starting"
+      },
+      {
+        "id": "inventory.accounted",
+        "description": "The inventory report accounts for every starting unit",
+        "phase": "after-run",
+        "left": "accountedUnits",
+        "op": "eq",
+        "right": "starting"
+      }
+    ]
+  },
+  "schedule": [
+    [
+      "b1.r1",
+      "b1.r2"
+    ]
+  ],
+  "receipts": {
+    "b1.r1": "confirmed",
+    "b1.r2": "declined"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "event": "observed.before-run"
+    },
+    {
+      "seq": 2,
+      "event": "send",
+      "operation": "b1.r1"
+    },
+    {
+      "seq": 3,
+      "event": "send",
+      "operation": "b1.r2"
+    },
+    {
+      "seq": 4,
+      "event": "arrive.purchase-admitted",
+      "operation": "b1.r1"
+    },
+    {
+      "seq": 5,
+      "event": "arrive.purchase-admitted",
+      "operation": "b1.r2"
+    },
+    {
+      "seq": 6,
+      "event": "released.purchase-admitted",
+      "operation": "b1.r1"
+    },
+    {
+      "seq": 7,
+      "event": "stock-locked",
+      "operation": "b1.r1"
+    },
+    {
+      "seq": 8,
+      "event": "transaction.confirmed",
+      "operation": "b1.r1"
+    },
+    {
+      "seq": 9,
+      "event": "client.confirmed",
+      "operation": "b1.r1"
+    },
+    {
+      "seq": 10,
+      "event": "released.purchase-admitted",
+      "operation": "b1.r2"
+    },
+    {
+      "seq": 11,
+      "event": "stock-locked",
+      "operation": "b1.r2"
+    },
+    {
+      "seq": 12,
+      "event": "transaction.declined",
+      "operation": "b1.r2"
+    },
+    {
+      "seq": 13,
+      "event": "client.declined",
+      "operation": "b1.r2"
+    },
+    {
+      "seq": 14,
+      "event": "observed.after-batch"
+    },
+    {
+      "seq": 15,
+      "event": "observed.after-run"
+    }
+  ],
+  "observations": [
+    {
+      "phase": "before-run",
+      "metrics": {
+        "starting": 1,
+        "remaining": 1,
+        "confirmedUnits": 0,
+        "confirmedOrders": 0,
+        "accountedUnits": 1
+      }
+    },
+    {
+      "phase": "after-batch",
+      "metrics": {
+        "starting": 1,
+        "remaining": 0,
+        "confirmedUnits": 1,
+        "confirmedOrders": 1,
+        "accountedUnits": 1
+      }
+    },
+    {
+      "phase": "after-run",
+      "metrics": {
+        "starting": 1,
+        "remaining": 0,
+        "confirmedUnits": 1,
+        "confirmedOrders": 1,
+        "accountedUnits": 1
+      }
+    }
+  ]
+}

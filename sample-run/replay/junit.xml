@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Last unit at checkout" tests="3" failures="2" skipped="0"><testcase classname="business-invariants" name="inventory.nonnegative"></testcase>
+<testcase classname="business-invariants" name="inventory.capacity"><failure>after-run #2: confirmedUnits ≤ starting, actual 2, expected 1. Evaluated at this observation</failure></testcase>
+<testcase classname="business-invariants" name="inventory.accounted"><failure>after-run #2: accountedUnits = starting, actual 2, expected 1. Evaluated at this observation</failure></testcase></testsuite>

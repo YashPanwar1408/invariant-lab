@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "content.completed-once",
+      "description": "Completed jobs match logical imports",
+      "phase": "after-run",
+      "left": "jobsCompleted",
+      "op": "eq",
+      "right": "uniqueLogicalImports"
+    }
+  ],
+  "observations": [
+    {
+      "point": "after-retry",
+      "occurrence": 1,
+      "phase": "after-run",
+      "metrics": { "jobsCompleted": 3, "uniqueLogicalImports": 2 },
+      "provenance": {
+        "kind": "static-example",
+        "source": "Hand-authored format example; not an executed application capture",
+        "capturedAt": "2026-12-02T00:00:00.000Z"
+      }
+    }
+  ]
+}

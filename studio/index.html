@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'nonce-@@NONCE@@'; style-src 'nonce-@@NONCE@@'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>InvariantLab Studio</title>
+    <style nonce="@@NONCE@@">
+      @@CSS@@
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <aside>
+        <div class="brand">
+          <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div>InvariantLab<span>Studio</span></div>
+        </div>
+        <nav aria-label="Workspace">
+          <a href="#history" data-nav="history"
+            ><span aria-hidden="true">▤</span>Run history</a
+          ><a href="#inspect" data-nav="inspect"
+            ><span aria-hidden="true">≋</span>Run inspector</a
+          ><a href="#compare" data-nav="compare"
+            ><span aria-hidden="true">⇄</span>Compare runs</a
+          ><a href="#quality" data-nav="quality"
+            ><span aria-hidden="true">▦</span>Rule quality</a
+          >
+        </nav>
+        <div class="aside-foot">
+          <span class="pin"></span> Local workspace
+          <small>v0.3.0-alpha.1</small>
+        </div>
+      </aside>
+      <div class="body">
+        <header>
+          <div class="crumb">
+            Workspace <span>/</span> <strong id="crumb"></strong>
+          </div>
+          <div id="source"></div>
+        </header>
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to browse these run artifacts.</noscript>
+    <script type="application/json" nonce="@@NONCE@@" id="catalog">
+      @@DATA@@
+    </script>
+    <script nonce="@@NONCE@@">
+      @@JS@@
+    </script>
+  </body>
+</html>

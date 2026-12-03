@@ -1,0 +1,11 @@
+version: 1
+schema: public
+view: ledger_test_totals
+columns: [debits, credits]
+rules:
+  - id: ledger.balanced
+    description: Posted debits equal posted credits
+    phase: after-run
+    left: debits
+    op: eq
+    right: credits

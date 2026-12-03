@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "kind": "quality-suite",
+  "name": "Inventory assertion quality",
+  "project": "inventory-fixture",
+  "scenario": "Last unit at checkout",
+  "rules": [
+    {
+      "id": "inventory.nonnegative",
+      "description": "Reported remaining stock is nonnegative",
+      "phase": "after-run",
+      "left": "remaining",
+      "op": "gte",
+      "right": 0
+    },
+    {
+      "id": "inventory.capacity",
+      "description": "Confirmed sales fit the starting stock",
+      "phase": "after-run",
+      "left": "confirmedUnits",
+      "op": "lte",
+      "right": "starting"
+    },
+    {
+      "id": "inventory.accounted",
+      "description": "Remaining stock plus confirmed units balances",
+      "phase": "after-run",
+      "left": "accountedUnits",
+      "op": "eq",
+      "right": "starting"
+    }
+  ],
+  "cases": [
+    {
+      "name": "One unit sold",
+      "kind": "valid",
+      "source": {
+        "kind": "synthetic",
+        "description": "Valid reference totals",
+        "observations": [
+          {
+            "point": "final",
+            "occurrence": 1,
+            "phase": "after-run",
+            "metrics": {
+              "starting": 1,
+              "remaining": 0,
+              "confirmedUnits": 1,
+              "accountedUnits": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Oversold with zero displayed stock",
+      "kind": "invalid",
+      "source": {
+        "kind": "synthetic",
+        "description": "Synthetic capacity defect, not a live transaction",
+        "observations": [
+          {
+            "point": "final",
+            "occurrence": 1,
+            "phase": "after-run",
+            "metrics": {
+              "starting": 1,
+              "remaining": 0,
+              "confirmedUnits": 2,
+              "accountedUnits": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Stale remaining stock",
+      "kind": "invalid",
+      "source": {
+        "kind": "synthetic",
+        "description": "Synthetic stale reporting totals",
+        "observations": [
+          {
+            "point": "final",
+            "occurrence": 1,
+            "phase": "after-run",
+            "metrics": {
+              "starting": 1,
+              "remaining": 1,
+              "confirmedUnits": 1,
+              "accountedUnits": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Negative stock offsets extra unit",
+      "kind": "invalid",
+      "source": {
+        "kind": "synthetic",
+        "description": "Synthetic negative-stock quality case, not a live fixture defect",
+        "observations": [
+          {
+            "point": "final",
+            "occurrence": 1,
+            "phase": "after-run",
+            "metrics": {
+              "starting": 1,
+              "remaining": -1,
+              "confirmedUnits": 2,
+              "accountedUnits": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

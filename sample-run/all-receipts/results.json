@@ -1,0 +1,38 @@
+{
+  "status": "FAIL",
+  "findings": [
+    {
+      "id": "inventory.nonnegative",
+      "description": "Remaining inventory is zero or greater",
+      "phase": "after-run",
+      "expression": "remaining ≥ 0",
+      "observation": 2,
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS",
+      "detail": "Evaluated at this observation"
+    },
+    {
+      "id": "inventory.capacity",
+      "description": "Confirmed units fit within starting inventory",
+      "phase": "after-run",
+      "expression": "confirmedUnits ≤ starting",
+      "observation": 2,
+      "actual": 2,
+      "expected": 1,
+      "status": "FAIL",
+      "detail": "Evaluated at this observation"
+    },
+    {
+      "id": "inventory.accounted",
+      "description": "The inventory report accounts for every starting unit",
+      "phase": "after-run",
+      "expression": "accountedUnits = starting",
+      "observation": 2,
+      "actual": 2,
+      "expected": 1,
+      "status": "FAIL",
+      "detail": "Evaluated at this observation"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+version: 1
+name: Rollback and redelivery
+initialStock: 4
+batches:
+  - - { key: order-a, units: 2, fault: before-commit }
+  - - { key: order-a, units: 2, fault: lost-ack }
+  - - { key: order-a, units: 2 }
+    - { key: order-b, units: 1, delayMs: 15 }
+rules:
+  - id: inventory.accounted
+    description: Stock and confirmed units balance after each group
+    phase: after-batch
+    left: accountedUnits
+    op: eq
+    right: starting
+  - id: inventory.confirmed
+    description: Exactly three units were sold
+    phase: after-run
+    left: confirmedUnits
+    op: eq
+    right: 3
+  - id: inventory.receipts
+    description: Two unique completed purchases were recorded
+    phase: after-run
+    left: confirmedOrders
+    op: eq
+    right: 2
