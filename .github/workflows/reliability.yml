@@ -21,6 +21,7 @@ jobs:
       - run: npm test
       - run: npm run test:package
       - run: npm run demo:content
+      - run: npm run demo:static -- ci-public-demo.html
       - run: npm run benchmark
       - run: npm run quality
       - run: npm run demo
@@ -43,6 +44,8 @@ jobs:
             .invariantlab/runs/*/run.json
             .invariantlab/runs/*/results.json
             .invariantlab/benchmarks/*/summary.txt
+            .invariantlab/benchmarks/*/result.json
+            ci-public-demo.html
           if-no-files-found: ignore
           retention-days: 7
   rule:

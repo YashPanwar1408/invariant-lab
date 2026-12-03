@@ -16,18 +16,19 @@ export type StudioOptions = {
   port?: number;
   output?: string;
   quality?: string;
+  label?: string;
 };
 export async function studioPage(options: StudioOptions) {
   const root = options.samples
     ? bundled
     : resolve(options.root ?? ".invariantlab/runs");
-  const label = options.samples
+  const label = options.label ?? (options.samples
     ? "Bundled samples"
     : options.root
-      ? basename(root)
-      : ".invariantlab/runs";
+      ? root
+      : ".invariantlab/runs");
   let data = await catalog(root, label, !options.samples && !options.root).catch((err) => {
-    if (options.root && err.code === "ENOENT")
+    if (options.root && ["ENOENT", "ENOTDIR"].includes(err.code))
       throw Object.assign(new Error("History directory not found: " + root + ". Restore the saved runs from backup, or open bundled examples with: invariantlab studio --samples (from source: npm run studio -- --samples)"), {code: "ENOENT"});
     throw err;
   });

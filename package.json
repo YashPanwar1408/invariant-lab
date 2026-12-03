@@ -1,6 +1,6 @@
 {
   "name": "invariantlab-local",
-  "version": "0.3.0-alpha.1",
+  "version": "0.3.0-alpha.2",
   "type": "module",
   "description": "Local business-invariant testing for inventory transactions and recorded observations",
   "license": "Apache-2.0",
@@ -13,7 +13,7 @@
   "scripts": {
     "build": "tsc",
     "prepare": "npm run build",
-    "test": "npm run build && node --test --test-concurrency=1 tests/engine.test.mjs tests/cli.test.mjs tests/studio.test.mjs tests/record.test.mjs tests/snapshot-record.test.mjs tests/milestone.test.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 tests/engine.test.mjs tests/cli.test.mjs tests/studio.test.mjs tests/record.test.mjs tests/snapshot-record.test.mjs tests/milestone.test.mjs tests/report.test.mjs",
     "demo:content": "npm run build && node examples/content-ingestion/run.mjs",
     "workflow:content": "npm run demo:content && npm run studio",
     "test:package": "node scripts/verify-package.mjs",
@@ -21,7 +21,8 @@
     "benchmark": "npm run build && node dist/cli.js benchmark",
     "demo": "node dist/cli.js demo",
     "quality": "node dist/cli.js quality",
-    "studio": "node dist/cli.js studio"
+    "studio": "node dist/cli.js studio",
+    "demo:static": "npm run build && node scripts/build-static-demo.mjs"
   },
   "files": [
     "dist",
@@ -44,7 +45,9 @@
     "CONTRIBUTING.md",
     "SECURITY.md",
     "NOTICE",
-    ".agents"
+    ".agents",
+    "docs/static-demo.md",
+    "docs/reporting.md"
   ],
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
@@ -88,5 +91,9 @@
     "@embedded-postgres/linux-ppc64": "18.4.0-beta.17",
     "@embedded-postgres/linux-x64": "18.4.0-beta.17",
     "@embedded-postgres/windows-x64": "18.4.0-beta.17"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YashPanwar1408/invariant-lab.git"
   }
 }

@@ -1,8 +1,8 @@
 {
   "version": 1,
   "suite": "InvariantBench local reference v1",
-  "created": "2026-12-03T09:21:32.529Z",
-  "toolVersion": "0.3.0-alpha.1",
+  "created": "2026-12-03T14:52:43.721Z",
+  "toolVersion": "0.3.0-alpha.2",
   "node": "v24.21.0",
   "postgres": "18.4",
   "requestedRepetitions": 1,

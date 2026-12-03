@@ -23,7 +23,7 @@ import {
 import type { Outcome, Finding, Variant } from "./model.js";
 import { artifactSchema, run, results, equivalent } from "./run.js";
 import { suiteSchema, quality } from "./quality.js";
-import { html, junit, findingsXml } from "./reports.js";
+import { findingsXml } from "./reports.js";
 import { catalog, readRun, requireRun } from "./evidence-store.js";
 import { reduceFailure } from "./reducer.js";
 import { exportRegression, publishBundle } from "./regression.js";
@@ -36,11 +36,12 @@ import {
 } from "./bench.js";
 import { serveEvidenceMcp } from "./mcp.js";
 import { isAbsolute } from "node:path";
+import { renderSavedReport } from "./saved-report.js";
 
 const sample = (file: string) =>
   fileURLToPath(new URL("../examples/" + file, import.meta.url));
 const code = (s: Outcome) => ({ PASS: 0, FAIL: 1, INCONCLUSIVE: 4 })[s];
-const help = `InvariantLab 0.3.0-alpha.1   ·   local backend reliability tests
+const help = `InvariantLab 0.3.0-alpha.2   ·   local backend reliability tests
 
   invariantlab studio [run-directory]         Browse and compare saved runs
   invariantlab demo                           Run both reporting defects, replay and verify the fix
@@ -73,6 +74,7 @@ const help = `InvariantLab 0.3.0-alpha.1   ·   local backend reliability tests
   --root <directory>       Explicit run history root (required for MCP)
   --quality <file>         Project quality suite loaded by Studio
   --repetitions <n>        Benchmark repetitions (1 to 5)
+  --check                  report: return 1 on FAIL or 4 on INCONCLUSIVE (default rendering exits 0)
   --format <name>          report: text/html/junit/json; assess: text/junit/json; quality-suite: text/json
   --samples                Browse bundled examples in Studio
   --export <file.html>     Write a portable Studio snapshot to a new file
@@ -128,6 +130,7 @@ async function main() {
         quality: { type: "string" },
         repetitions: { type: "string" },
         help: { type: "boolean", short: "h" },
+        check: { type: "boolean" },
       },
     });
   } catch (err) {
@@ -162,6 +165,7 @@ async function main() {
   if (!range || files.length < range[0] || files.length > range[1])
     throw new InputError("Invalid command or file arguments. See --help.");
   if (
+    (values.check !== undefined && command !== "report") ||
     ((values.samples ||
       values.export !== undefined ||
       values.port !== undefined) &&
@@ -467,28 +471,15 @@ async function main() {
     }
     return code(s);
   }
-  if (command === "report" || command === "replay") {
+  if (command === "report") {
+    const format = values.format ?? "text";
+    if (!["text", "json", "html", "junit"].includes(format)) throw new InputError("Unknown report format");
+    const run = await readRun(files[0]!);
+    console.log(renderSavedReport(run, format as "text" | "json" | "html" | "junit"));
+    return values.check ? code(run.status) : 0;
+  }
+  if (command === "replay") {
     const a = await load(files[0]!, artifactSchema);
-    const { status, findings } = results(a);
-    if (command === "report") {
-      switch (values.format ?? "text") {
-        case "html":
-          console.log(html(a));
-          break;
-        case "junit":
-          console.log(junit(a));
-          break;
-        case "json":
-          console.log(JSON.stringify({ status, findings }, null, 2));
-          break;
-        case "text":
-          printFindings(status, findings);
-          break;
-        default:
-          throw new InputError("Unknown report format");
-      }
-      return 0;
-    }
     const db = await openDatabase();
     try {
       const b = await run(

@@ -1,17 +1,28 @@
-# Release candidate qualification
+# 0.3.0-alpha.2 release qualification
 
-InvariantLab 0.3.0-alpha.1 targets Node 22.13+; the local release environment was Windows x64, Node 24.21.0, PostgreSQL 18.4. [InvariantBench results](bench-rc.json) record one repetition: 8/8 target outcomes, 3/3 known invalid examples caught, 0/4 false alarms, 1/8 inconclusive, 5/5 eligible inventory replays matched. These are fixture outcomes, not general reliability or performance estimates.
+Previous alpha figures are historical. [Fresh InvariantBench measurements](bench-rc.json) were generated on Windows x64, Node 24.21.0, npm 11.4.2 and PostgreSQL 18.4 in one actual repetition: 8/8 targets, 3/3 invalid cases caught, 0/4 false alarms, 1/8 inconclusive and 5/5 eligible inventory replay matches. These are evaluated fixture outcomes, not general race-detection coverage or performance estimates.
 
-The source test gate is npm ci followed by npm test. The package gate is npm run test:package -- PATH_TO_TARBALL. It exercises an external TypeScript consumer, the installed CLI and sample exports, and the failure-explanation workflow via an official MCP client: content.completed-once fails after-retry with 3 versus 2 and passes on the compatible corrected build with 2 versus 2. No IDE agent-client integration or hosted CI run is claimed.
+## Verification commands
 
-Open the supplied portable content HTML directly from disk. scripts/review-snapshot.mjs verifies the two example runs in a local Chromium browser with networking disabled. Screenshots in the walkthrough are from this workflow.
+- `npm test`: original and new regression tests.
+- `npm run test:package -- PATH_TO_TARBALL`: independent installed CLI/SDK, strict TypeScript, all report formats, exit codes and MCP.
+- `npm run demo:content`: executed content evidence and fresh regression.
+- `npm run demo`: local inventory fixture and controlled replay.
+- `npm run benchmark`: fresh benchmark.
+- `npm run demo:static -- public-demo.html`: isolated public examples only.
+- `node scripts/review-snapshot.mjs public-demo.html`: offline interactions in installed Chrome.
+- `npm run demo:content` then `npm run test:browser`: local Studio keyboard and 390px layout.
 
-CI configures Windows and Linux on Node 22 and 24; hosted execution, generalized live scheduling, distributed runners and public registry publication are outside this local verification. No original product brief was found in the source tree; the roadmap uses the implemented contracts and supplied project context.
+The package test installs in a clean consumer directory with spaces, compiles declarations with skipLibCheck disabled using local TypeScript, checks no-history Studio, legacy reports, recording, every application report format, missing-history recovery, business exit 1, inconclusive exit 4, invalid input exit 2, filesystem exit 3 and all five MCP tools. The source ZIP is extracted into a clean directory and installed from its lockfile. The release directory's verification record reports observed pass/fail counts for delivered artifacts.
 
-The source ZIP was extracted into a fresh Windows directory containing spaces, with no dependencies, build outputs or history. `npm ci` installed the lockfile dependencies and built the source; `npm test` passed 34/34 with no skipped tests. The extracted `npm run demo` produced FAIL, FAIL, FAIL, PASS as intended. The lockfile install also reported zero known vulnerabilities at verification time. CI YAML was parsed locally after correcting its matrix expression syntax; hosted jobs still require a GitHub run.
+The static page contains only two freshly executed content example runs, their quality suite and embedded assets. Its data-source label explicitly describes synthetic transcript inputs. Offline browser checks cover all quality cells, filters, missing trace, inspection, provenance, minimal evidence and comparison in both directions. No PostgreSQL service is started for inspection. No deployment was performed; see [static hosting instructions](static-demo.md).
 
-The tarball packed from the extracted source was installed in an independent temporary project. The consumer compiled with local TypeScript and `skipLibCheck: false`; no global compiler was used. It exercised the installed executable through npm exec, public recorder and reducer, fresh content regression, bundled scenarios, legacy report reader, missing-history recovery, portable export and an MCP handshake plus all five tools. The repository-local failure explanation skill was exercised against those recorded content runs through the official SDK client; no untested IDE integration is claimed.
+## Hosted CI evidence
 
-`doctor` successfully started and connected to embedded PostgreSQL 18.4. InvariantBench ran all eight targets once on this machine and produced the results linked above. The portable HTML was reopened with `file://` and networking disabled in installed Chrome. Browser checks covered history filters, quality-cell details, provenance, reduced evidence and one resolved failure. The earlier narrow-screen check used a 390px viewport. The two screenshots are genuine captures from the content example, whose transcript inputs are synthetic.
+The public GitHub API was inspected for the configured remote. The [previous workflow run](https://github.com/YashPanwar1408/invariant-lab/actions/runs/47124954248) at commit f1a01c5578b0e6f70639d4c004a7469e94c15848 succeeded: Windows/Linux on Node 22/24 plus three rule jobs. This verifies the previous commit, not the unpushed alpha.2 changes. New candidate hosted execution remains unverified. Current YAML parses locally and retains read-only permissions, bounded jobs, uniquely named matrix artifacts, failure evidence and Linux-only shell expansion in the per-rule job.
 
-Known setup limits: Node 22.13+ and npm are needed for source installation. Dependency installation may need network access. Embedded PostgreSQL requires a supported binary, permitted install scripts, a regular user and writable temporary storage; `doctor` reports the selected mode and repair instructions. Saved evidence inspection, recording, content demo and offline HTML do not depend on PostgreSQL. Tests and the full benchmark do. Deleted history cannot be reconstructed from bundled samples.
+## Remaining limits
+
+Node 22.13+ and npm are required. Installation may download dependencies. Live inventory tests and the full benchmark need a supported embedded PostgreSQL binary, permitted setup scripts, writable temporary storage and a regular user, or the documented dedicated external database. Run `doctor` to check the selected mode. Reports, Studio, application recording and the content example need no PostgreSQL. Deleted history must be restored from backup; examples do not reconstruct it.
+
+The live faulty examples are reporting defects. Controlled replay is confined to the inventory fixture. Reduction simplifies saved evidence; fresh regression tests execute a supplied observation provider. Independent applications supply their own integration tests and observations. Independent-process race testing, generalized checkpoint transport, distributed runners and live schedule minimization remain future work. No IDE-agent compatibility beyond the exercised official MCP SDK client is claimed. No publishing, push or deployment occurred.

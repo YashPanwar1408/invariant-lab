@@ -1,8 +1,8 @@
-# InvariantLab 0.3.0-alpha.1
+# InvariantLab 0.3.0-alpha.2
 
 [Five-minute quick start and 90-second walkthrough](docs/walkthrough.md) | [Architecture](docs/architecture.md) | [RC verification](docs/release-qualification.md) | [Changes](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md) | [License](LICENSE)
 
-Extract the source ZIP into a new folder and run `npm ci`. To install the tarball into an application use `npm install "D:/InvariantLab-Studio/release/0.3.0-alpha.1/invariantlab-local-0.3.0-alpha.1.tgz"` and `npm exec -- invariantlab --help`. Use `npm exec -- invariantlab doctor` to check Node and the selected demo database. Saved history and bundled samples need no database.
+Extract the source ZIP into a new folder and run `npm ci`. To install the tarball into an application use `npm install "D:/InvariantLab-Studio/release/0.3.0-alpha.2/invariantlab-local-0.3.0-alpha.2.tgz"` and `npm exec -- invariantlab --help`. Use `npm exec -- invariantlab doctor` to check Node and the selected demo database. Saved history and bundled samples need no database.
 
 **Which business rules would catch a regression in your backend?** InvariantLab runs a local inventory scenario, records what PostgreSQL observed, and shows which assertions detected a defect. You can also bring numeric observations from your own integration tests or capture a one-row summary view from a test database.
 
@@ -77,6 +77,12 @@ The first command installs dependencies and compiles the TypeScript source. The 
 | Corrected report | The report counts confirmed sales and reads the current stock row. | All three rules pass. |
 
 Both defects are in the application's SQL reporting layer. The checkout transaction protects stock in every variant. The negative-stock and oversold examples in the quality suite are explicitly labelled **synthetic observations**. The working alpha covers a smaller scope than the full InvariantLab design.
+
+## Saved reports
+
+Both inventory and application recordings support text, JSON, HTML and JUnit: `node dist/cli.js report PATH_TO_RUN/run.json --format html`. Rendering exits 0 for compatibility; add `--check` to return the recorded business verdict (1 FAIL, 4 INCONCLUSIVE). Invalid input exits 2 and execution errors exit 3. See [reporting](docs/reporting.md).
+
+The release has three routes: install the local CLI/SDK tarball, build from source, or host the [selected static Studio demo](docs/static-demo.md). Only the local installation executes application code, faults or database operations.
 
 ## Use the CLI
 

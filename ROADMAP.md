@@ -20,10 +20,12 @@ Status describes this workspace, not the full product vision. Commands run from 
 | InvariantBench v1 executed outcomes, denominators and eligible controlled replay | Implemented | `npm run benchmark` |
 | Read-only local stdio MCP evidence tools | Implemented | `node --test tests/milestone.test.mjs` |
 | Arbitrary application integration | Partial | Application tests supply measurements and provenance; no automatic arbitrary-state capture or cross-process scheduling |
-| Application reporting formats | Partial | Run/results JSON and portable Studio HTML; standalone report CLI/JUnit rendering remains inventory/legacy-assess based |
+| Saved reporting for both artifact kinds | Implemented | `node --test tests/report.test.mjs` and `npm run test:package` |
 | Retry/concurrency correctness beyond fixture | Partial | Executed content retry example; no claim that its in-memory worker is a production queue or fully verified under arbitrary concurrency |
-| CI portability | Partial | GitHub Actions example is present; local tests exercise behavior, hosted workflow execution is not verified here |
+| CI portability | Partial | Previous commit passed all Windows/Linux Node 22/24 hosted jobs; current unpushed candidate requires its own GitHub run |
 | Generalized deterministic replay, cross-process checkpoint transport, live execution failure minimization | Future | Saved-evidence reduction does not minimize live schedules or execution |
 | Public npm release, distributed runners | Future | Local tarball and stdio MCP are available; no publishing or paid/cloud dependency is required |
 
 See [verification notes](docs/release-qualification.md) for the commands and observed results from this implementation.
+
+Independent-process live race testing, generalized checkpoint transport and live schedule minimization remain future milestones. Independent applications supply their own integration tests and observations.

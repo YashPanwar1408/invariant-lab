@@ -187,7 +187,7 @@ export async function runBenchmark(manifest: Manifest, repetitions = 1) {
     version: 1 as const,
     suite: cfg.name,
     created: new Date().toISOString(),
-    toolVersion: "0.3.0-alpha.1",
+    toolVersion: "0.3.0-alpha.2",
     node: process.version,
     postgres: db?.version ?? null,
     requestedRepetitions: repetitions,

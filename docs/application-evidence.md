@@ -4,7 +4,7 @@ InvariantLab evaluates supplied integer measurements with the existing rule eval
 
 ## TypeScript integration
 
-Install the local tarball in your application with `npm install D:\InvariantLab-Studio\invariantlab-local-0.3.0-alpha.1.tgz` after running `npm pack` in this repository. In an existing integration test, call the recorder after your application operations complete:
+Install the local tarball in your application with `npm install D:\InvariantLab-Studio\invariantlab-local-0.3.0-alpha.2.tgz` after running `npm pack` in this repository. In an existing integration test, call the recorder after your application operations complete:
 
 ```ts
 import { recordEvidence } from "invariantlab-local";
@@ -69,7 +69,7 @@ node dist/cli.js snapshot examples/ledger-view.yaml --project ledger-api --scena
 
 `record` accepts JSON or YAML in the application input contract. The sample JSON is deliberately static and failing. `snapshot` obtains its connection only from `INVARIANTLAB_OBSERVE_DB`. Use your own view config with a role having schema USAGE and SELECT access to the view. The adapter starts a repeatable-read, read-only transaction, sets a statement timeout and requires exactly one row of safe integer columns. Null columns stay inconclusive. It requires no table creation or writes. Connection credentials are excluded from artifacts and CLI diagnostics. `recordView(pool, config, options)` exposes the same path to tests that already own a pool.
 
-Both named recording commands print the artifact directory and exit 0 for PASS, 1 for FAIL, 4 for INCONCLUSIVE, 2 for invalid input, and 3 for execution/write errors. The legacy `snapshot <view.yaml> <file.json>` workflow still saves assess-compatible observations. Legacy `report` and `replay` remain inventory-only; inspect application evidence in Studio or read its results JSON. Portable Studio export supports both artifact kinds.
+Both named recording commands print the artifact directory and exit 0 for PASS, 1 for FAIL, 4 for INCONCLUSIVE, 2 for invalid input, and 3 for execution/write errors. The legacy `snapshot <view.yaml> <file.json>` workflow still saves assess-compatible observations. The `report` command supports both saved formats in text, JSON, HTML and JUnit; `replay` remains inventory-only. Portable Studio export supports both artifact kinds.
 
 ## Persistence and comparison
 

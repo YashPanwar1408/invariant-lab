@@ -34,7 +34,7 @@ export async function serveEvidenceMcp(rootArgument: string) {
     throw new Error("MCP root must be a directory");
   const server = new McpServer({
     name: "invariantlab-evidence",
-    version: "0.3.0-alpha.1",
+    version: "0.3.0-alpha.2",
   });
   const runs = async () => (await catalog(root, "MCP evidence")).runs;
   const find = async (id: string) => requireRun(await runs(), id);

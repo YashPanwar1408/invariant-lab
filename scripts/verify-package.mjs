@@ -24,7 +24,7 @@ try {
   if (!supplied) run([npmCli, "pack", "--pack-destination", root], repo);
   const tarball = supplied ? resolve(supplied) : join(root, (await readdir(root)).find((f) => f.endsWith(".tgz")));
   assert.ok(tarball);
-  const consumer = join(root, "consumer");
+  const consumer = join(root, "consumer with spaces");
   await mkdir(consumer);
   await writeFile(
     join(consumer, "package.json"),
@@ -111,6 +111,29 @@ console.log("Installed content provider executed its worker");
   // Exercise the local skill on real measurements in this consumer.
   run([join(installed,"examples/content-ingestion/run.mjs")], consumer);
   const history = join(consumer,".invariantlab/runs");
+  const saved = await readdir(history);
+  const exampleRuns = await Promise.all(saved.map(async (id) => ({ file: join(history,id,"run.json"), run: JSON.parse(await (await import("node:fs/promises")).readFile(join(history,id,"run.json"),"utf8")) })));
+  const evidenceFile = exampleRuns.find((item) => item.run.build === "local-incorrect").file;
+  for (const format of ["text", "json", "html", "junit"]) {
+    const report = spawnSync(process.execPath,[cli,"report",evidenceFile,"--format",format,"--check"], {cwd:consumer,encoding:"utf8"});
+    assert.equal(report.status,1,report.stderr);
+    assert.match(report.stdout,/content.completed-once/);
+    assert.match(report.stdout,/after-retry/);
+    assert.match(report.stdout,/uniqueLogicalImports/);
+    if(format === "json") assert.equal(JSON.parse(report.stdout).findings.find(f=>f.status==='FAIL').actual,3);
+  }
+  console.log("Installed application reports: text/JSON/HTML/JUnit, check exit 1, consumer path contains spaces.");
+  const inconclusiveFile=join(consumer,"missing measurements.json");
+  const incomplete=JSON.parse(await (await import("node:fs/promises")).readFile(evidenceFile,"utf8"));
+  incomplete.observations=[];
+  await writeFile(inconclusiveFile,JSON.stringify(incomplete));
+  assert.equal(spawnSync(process.execPath,[cli,"report",inconclusiveFile,"--check"],{cwd:consumer}).status,4);
+  const invalidFile=join(consumer,"invalid configuration.json");
+  await writeFile(invalidFile,"{}");
+  assert.equal(spawnSync(process.execPath,[cli,"report",invalidFile],{cwd:consumer}).status,2);
+  const infra=spawnSync(process.execPath,[cli,"record",join(installed,"examples/content-evidence.json"),"--project","ci","--scenario","write","--out",join(consumer,"package.json")],{cwd:consumer,encoding:"utf8"});
+  assert.equal(infra.status,3,infra.stderr);
+  console.log("Installed CI outcomes verified: failure 1, inconclusive 4, invalid input 2, write infrastructure failure 3.");
   const {Client} = await import("@modelcontextprotocol/client");
   const {StdioClientTransport} = await import("@modelcontextprotocol/client/stdio");
   const client = new Client({name:"release-inspector",version:"1"});
